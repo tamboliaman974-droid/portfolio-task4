@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather Dashboard | Aminuddin Tamboli</title>
+  <meta name="description" content="Live weather dashboard by Aminuddin Tamboli. Search any city to see temperature, humidity, wind speed and a 5-day forecast using the Open-Meteo REST API.">
+  <meta name="author" content="Aminuddin Tamboli">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to weather results</a>
+
+  <header class="site-header">
+    <h1>Weather Dashboard</h1>
+    <p class="subtitle">Live weather for any city, powered by the Open-Meteo API.</p>
+  </header>
+
+  <main id="main">
+    <!-- SEARCH -->
+    <section class="panel" aria-labelledby="search-heading">
+      <h2 id="search-heading" class="visually-hidden">Search for a city</h2>
+
+      <form id="search-form" class="search-form" novalidate>
+        <label for="city" class="visually-hidden">City name</label>
+        <input type="search" id="city" name="city" placeholder="Search a city, e.g. Pune"
+               autocomplete="off" maxlength="80" aria-describedby="form-error">
+        <button type="submit" class="btn btn-primary">Search</button>
+        <button type="button" id="locate" class="btn btn-secondary">Use my location</button>
+      </form>
+      <p id="form-error" class="field-error" role="alert" hidden></p>
+
+      <div class="controls">
+        <div id="units" class="segmented" role="group" aria-label="Temperature units">
+          <button type="button" data-units="metric"   aria-pressed="true">&deg;C &middot; km/h</button>
+          <button type="button" data-units="imperial" aria-pressed="false">&deg;F &middot; mph</button>
+        </div>
+        <button type="button" id="refresh" class="btn btn-secondary" disabled>Refresh</button>
+      </div>
+
+      <div id="recent-wrap" hidden>
+        <h3 class="small-heading" id="recent-heading">Recent searches</h3>
+        <ul id="recent" class="chips" aria-labelledby="recent-heading"></ul>
+      </div>
+    </section>
+
+    <!-- STATUS + ERRORS -->
+    <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+    <div id="error" class="error-box" role="alert" hidden></div>
+
+    <!-- RESULTS -->
+    <div id="results" tabindex="-1" aria-busy="false" hidden>
+      <section id="current" class="current" aria-labelledby="place-name"></section>
+
+      <section aria-labelledby="metrics-heading">
+        <h2 id="metrics-heading">Current conditions</h2>
+        <dl id="metrics" class="metrics"></dl>
+      </section>
+
+      <section aria-labelledby="hourly-heading">
+        <h2 id="hourly-heading">Next 12 hours</h2>
+        <ol id="hourly" class="hourly" tabindex="0" aria-label="Hourly forecast, scrollable"></ol>
+      </section>
+
+      <section aria-labelledby="daily-heading">
+        <h2 id="daily-heading">5-day forecast</h2>
+        <ol id="daily" class="daily"></ol>
+      </section>
+
+      <section id="matches-wrap" aria-labelledby="matches-heading" hidden>
+        <h2 id="matches-heading">Other places with this name</h2>
+        <ul id="matches" class="chips"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built by Aminuddin Tamboli &middot; Task 4 &middot; Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a></p>
+  </footer>
+</body>
+</html>
